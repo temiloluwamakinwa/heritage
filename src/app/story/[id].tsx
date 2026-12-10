@@ -1,9 +1,9 @@
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, TextInput, View } from 'react-native';
 
-import { Button, Card, Chip, Field, Heading, styles as ui } from '../../components/ui';
+import { Button, Card, Chip, Field, Heading, Text, styles as ui } from '../../components/ui';
 import {
   getStory,
   runTranscribe,
@@ -168,7 +168,7 @@ export default function StoryScreen() {
         <Text style={ui.label}>
           Transcript · {story.transcript_source === 'human' ? 'checked by family' : 'machine draft, please check'}
         </Text>
-        {!story.transcript_text && <Button title="Transcribe" variant="secondary" onPress={transcribe} loading={busy === 'transcribe'} style={{ minHeight: 36 }} />}
+        {!story.transcript_text && <Button title="Transcribe" variant="secondary" onPress={transcribe} loading={busy === 'transcribe'} style={{ minHeight: 48 }} />}
       </View>
       {marks.length > 0 && (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 8 }}>
@@ -185,20 +185,20 @@ export default function StoryScreen() {
         onChangeText={setText}
         onSelectionChange={(e) => setSelection(e.nativeEvent.selection)}
         placeholder={story.status === 'transcribing' ? 'Transcribing… pull back to this screen in a moment.' : 'Type or paste the story text here.'}
-        placeholderTextColor={colors.muted}
+        placeholderTextColor={colors.outline}
         style={[ui.input, { minHeight: 180, textAlignVertical: 'top', lineHeight: 24, marginBottom: space.md }]}
       />
 
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
         <Text style={ui.label}>English (draft translation)</Text>
-        <Button title="Translate" variant="secondary" onPress={translate} loading={busy === 'translate'} style={{ minHeight: 36 }} />
+        <Button title="Translate" variant="secondary" onPress={translate} loading={busy === 'translate'} style={{ minHeight: 48 }} />
       </View>
       <TextInput
         multiline
         value={translation}
         onChangeText={setTranslation}
         placeholder="The English translation appears here. Words marked [?] need a fluent speaker to check."
-        placeholderTextColor={colors.muted}
+        placeholderTextColor={colors.outline}
         style={[ui.input, { minHeight: 140, textAlignVertical: 'top', lineHeight: 24, marginBottom: space.md }]}
       />
 

@@ -1,13 +1,13 @@
 import { useFocusEffect } from 'expo-router';
 import React, { useCallback, useState } from 'react';
-import { ScrollView, Text } from 'react-native';
+import { ScrollView } from 'react-native';
 
-import { Button, Card, Field, Heading } from '../../components/ui';
+import { Button, Card, Field, Heading, Text } from '../../components/ui';
 import { listStories } from '../../lib/api';
 import { errorMessage, notify } from '../../lib/notify';
 import { buildBookHtml, exportBook } from '../../lib/pdf';
 import { useApp } from '../../lib/session';
-import { colors, space } from '../../lib/theme';
+import { colors, fonts, space } from '../../lib/theme';
 import { CHAPTERS, type Story } from '../../lib/types';
 
 export default function Book() {
@@ -47,7 +47,7 @@ export default function Book() {
         const withText = inChapter.filter((s) => s.transcript_text || s.translation_text).length;
         return (
           <Card key={c}>
-            <Text style={{ fontWeight: '800', fontSize: 16, color: colors.ink }}>{c}</Text>
+            <Text style={{ fontFamily: fonts.headingSemi, fontSize: 20, color: colors.ink }}>{c}</Text>
             <Text style={{ color: colors.muted, marginTop: 4 }}>
               {inChapter.length} stor{inChapter.length === 1 ? 'y' : 'ies'} · {withText} with text
             </Text>
@@ -56,7 +56,7 @@ export default function Book() {
       })}
 
       <Button title="Export as PDF" onPress={exportPdf} loading={busy} />
-      <Text style={{ color: colors.muted, fontSize: 12, marginTop: space.md, lineHeight: 18 }}>
+      <Text style={{ color: colors.muted, fontSize: 14, marginTop: space.md, lineHeight: 18 }}>
         Tip: open each story first to fix any mistakes in the transcript. Stories marked "Checked by family" are the ones you can trust most.
       </Text>
     </ScrollView>

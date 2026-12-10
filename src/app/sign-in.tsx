@@ -1,12 +1,12 @@
 import { Redirect } from 'expo-router';
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 
-import { Button, Field } from '../components/ui';
+import { Button, Field, Text } from '../components/ui';
 import { errorMessage, notify } from '../lib/notify';
 import { useApp } from '../lib/session';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
-import { colors, space } from '../lib/theme';
+import { colors, fonts, shadow, space } from '../lib/theme';
 
 export default function SignIn() {
   const { session } = useApp();
@@ -45,14 +45,28 @@ export default function SignIn() {
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: colors.bg }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={{ padding: space.lg, paddingTop: 80, maxWidth: 480, width: '100%', alignSelf: 'center' }}>
-        <Text style={{ fontSize: 40, fontWeight: '900', color: colors.primary }}>MyRoots</Text>
-        <Text style={{ fontSize: 18, color: colors.ink, marginTop: 8, marginBottom: space.xl, lineHeight: 26 }}>
+        <View
+          style={{
+            width: 72,
+            height: 72,
+            borderRadius: 22,
+            backgroundColor: colors.card,
+            alignItems: 'center',
+            justifyContent: 'center',
+            marginBottom: space.md,
+            ...shadow.md,
+          }}
+        >
+          <Text style={{ fontSize: 36 }}>📖</Text>
+        </View>
+        <Text style={{ fontFamily: fonts.heading, fontSize: 42, lineHeight: 46, color: colors.ink }}>MyRoots</Text>
+        <Text style={{ fontSize: 19, color: colors.muted, marginTop: 8, marginBottom: space.xl, lineHeight: 28 }}>
           Record the stories, names and proverbs of the people you love, in their own language, and turn them into a family book.
         </Text>
 
         {!isSupabaseConfigured && (
-          <View style={{ backgroundColor: '#FFF3CD', padding: space.md, borderRadius: 12, marginBottom: space.md }}>
-            <Text style={{ color: '#664D03' }}>
+          <View style={{ backgroundColor: colors.noticeBg, borderColor: colors.noticeBorder, borderWidth: 1, padding: space.md, borderRadius: 14, marginBottom: space.md }}>
+            <Text style={{ color: colors.noticeText }}>
               This build has no backend configured yet. Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.
             </Text>
           </View>
@@ -67,7 +81,7 @@ export default function SignIn() {
           title={mode === 'up' ? 'I already have an account' : 'Create a new account'}
           onPress={() => setMode(mode === 'up' ? 'in' : 'up')}
         />
-        <Text style={{ color: colors.muted, fontSize: 12, marginTop: space.lg, lineHeight: 18 }}>
+        <Text style={{ color: colors.muted, fontSize: 14, marginTop: space.lg, lineHeight: 21 }}>
           Beta version. Recordings and transcripts are private to your family circle. Transcripts are machine drafts and may contain
           mistakes, so please check them while you listen.
         </Text>

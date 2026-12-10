@@ -1,217 +1,664 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyRoots Family Stories</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* Layout idea: indigo adire-cloth hero band, then warm paper sections; marigold used only for the actions. */
-:root{
-  --paper:#fbf5ea;
-  --paper-2:#f3e9d6;
-  --ink:#1d2147;
-  --indigo:#232a63;
-  --marigold:#e8a21b;
-  --leaf:#2f6b4f;
-  --muted:#5b5f7f;
-  --on-indigo:#fbf5ea;
-  --card:#fffaf0;
-  --line:#e2d4b8;
-  --display:"Young Serif",Georgia,"Times New Roman",serif;
-  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --paper:#15172f;--paper-2:#1b1e3b;--ink:#f6ecd8;--indigo:#101230;--marigold:#f0b13a;--leaf:#6fc29b;
-    --muted:#aeb1d0;--on-indigo:#fbf5ea;--card:#1f2345;--line:#343964;color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --paper:#15172f;--paper-2:#1b1e3b;--ink:#f6ecd8;--indigo:#101230;--marigold:#f0b13a;--leaf:#6fc29b;
-  --muted:#aeb1d0;--on-indigo:#fbf5ea;--card:#1f2345;--line:#343964;color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
-.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
-h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;text-wrap:balance;margin:0}
-
-/* hero */
-.hero{
-  background-color:var(--indigo);color:var(--on-indigo);
-  background-image:
-    radial-gradient(circle at 50% 50%, transparent 0 9px, rgba(251,245,234,.09) 10px 11px, transparent 12px 19px, rgba(251,245,234,.09) 20px 21px, transparent 22px),
-    radial-gradient(circle at 0 0, rgba(232,162,27,.18) 0 3px, transparent 4px);
-  background-size:56px 56px,56px 56px;
-  padding:28px 0 72px;
-}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:64px}
-.brand{font-family:var(--display);font-size:1.45rem;text-decoration:none}
-.brand b{color:var(--marigold);font-weight:400}
-.nav a.small{font-size:.95rem;font-weight:600;text-decoration:none;border-bottom:2px solid var(--marigold);padding-bottom:2px}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);margin-bottom:20px}
-.hero h1 em{font-style:normal;color:var(--marigold)}
-.lede{font-size:1.2rem;max-width:34em;opacity:.92;margin:0 0 30px}
-.cta{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;border:2px solid var(--marigold)}
-.btn.primary{background:var(--marigold);color:#241a00}
-.btn.ghost{color:var(--on-indigo)}
-.btn:hover{transform:translateY(-1px)}
-.note{font-size:.9rem;opacity:.75;margin-top:14px}
-
-.welcome{display:grid;gap:10px}
-.welcome div{background:rgba(251,245,234,.08);border:1px solid rgba(251,245,234,.2);border-radius:16px;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.welcome strong{font-family:var(--display);font-weight:400;font-size:1.35rem}
-.welcome span{font-size:.85rem;opacity:.75;white-space:nowrap}
-
-/* sections */
-section{padding:72px 0}
-.kicker{font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf);margin-bottom:12px}
-h2{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:16px}
-.intro{max-width:38em;color:var(--muted);margin:0 0 40px}
-
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none;padding:0;margin:0;counter-reset:s}
-.steps li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;counter-increment:s}
-.steps li::before{content:counter(s);font-family:var(--display);font-size:2rem;color:var(--marigold);display:block;line-height:1;margin-bottom:10px}
-.steps h3{font-size:1.2rem;margin-bottom:8px}
-.steps p{margin:0;font-size:.98rem;color:var(--muted)}
-
-.band{background:var(--paper-2)}
-.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
-.panel .tag{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.panel p{margin:0;font-family:var(--display);font-size:1.35rem;line-height:1.4}
-.panel.en p{color:var(--leaf)}
-.panel small{display:block;margin-top:12px;color:var(--muted);font-size:.9rem}
-
-.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.lang{border-top:4px solid var(--marigold);background:var(--card);padding:18px 18px 20px;border-radius:0 0 16px 16px}
-.lang h3{font-size:1.4rem;margin-bottom:6px}
-.lang p{margin:0;color:var(--muted);font-size:.95rem}
-
-.honest{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
-.honest ul{margin:0;padding-left:1.1em;color:var(--muted)}
-.honest li{margin-bottom:10px}
-
-.final{background:var(--indigo);color:var(--on-indigo);text-align:left}
-.final h2{max-width:16em}
-footer{padding:28px 0;font-size:.9rem;color:var(--muted)}
-
-@media (max-width:860px){
-  .hero-grid,.demo,.honest{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .langs{grid-template-columns:1fr 1fr}
-  .nav{margin-bottom:40px}
-}
-@media (max-width:480px){
-  body{font-size:17px}
-  .steps,.langs{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:no-preference){
-  .btn{transition:transform .15s ease}
-}
-</style>
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MyRoots helps families record elders speaking Yoruba, Igbo, Hausa or Pidgin and turns the stories into text, English translations and a keepsake family storybook.">
+  <title>MyRoots — Preserve Your Family&#39;s Stories &amp; Languages</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#944B34',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#A85D44',
+        'light-on-primary-container': '#FFFFFF',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#262220',
+        'light-surface': '#FAF8F5',
+        'light-surface-dim': '#E5DED5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F0EB',
+        'light-surface-container': '#EDE7E0',
+        'light-surface-container-high': '#E5DED5',
+        'light-surface-container-highest': '#DDD5CB',
+        'light-on-surface': '#262220',
+        'light-surface-variant': '#EDE7E0',
+        'light-on-surface-variant': '#5E5752',
+        'light-outline': '#857D77',
+        'light-outline-variant': '#E0D8CF',
+        'light-inverse-surface': '#2F2A27',
+        'light-inverse-on-surface': '#FAF8F5',
+        'light-inverse-primary': '#D99A84',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#D99A84',
+        'dark-on-primary': '#3D180C',
+        'dark-primary-container': '#944B34',
+        'dark-on-primary-container': '#FAF8F5',
+        'dark-background': '#1A1715',
+        'dark-on-background': '#F4F0EB',
+        'dark-surface': '#1A1715',
+        'dark-surface-dim': '#1A1715',
+        'dark-surface-bright': '#3B3531',
+        'dark-surface-container-lowest': '#141210',
+        'dark-surface-container-low': '#221E1C',
+        'dark-surface-container': '#292421',
+        'dark-surface-container-high': '#332D2A',
+        'dark-surface-container-highest': '#3D3733',
+        'dark-on-surface': '#F4F0EB',
+        'dark-surface-variant': '#3D3733',
+        'dark-on-surface-variant': '#CEC6BE',
+        'dark-outline': '#9C948D',
+        'dark-outline-variant': '#47403B',
+        'dark-inverse-surface': '#F4F0EB',
+        'dark-inverse-on-surface': '#262220',
+        'dark-inverse-primary': '#944B34',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Yrsa"', 'sans-serif'],
+        'headline': ['"Yrsa"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&amp;family=PT+Sans:wght@400;700&amp;family=Yrsa:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
 </head>
-<body>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-<header class="hero">
-  <div class="wrap">
-    <nav class="nav" aria-label="Main">
-      <a class="brand" href="#top">My<b>Roots</b></a>
-      <a class="small" href="#get-it">Try the beta</a>
-    </nav>
-    <div class="hero-grid" id="top">
-      <div>
-        <h1>Let your elders tell it in <em>their own language.</em></h1>
-        <p class="lede">Press record while Mama or Baba tells the story. MyRoots writes it down in Yoruba, Igbo, Hausa or Pidgin, translates it into English, and turns it into a family storybook you can print and keep.</p>
-        <div class="cta">
-          <a class="btn primary" href="https://heritage.expo.app">Open the web app</a>
-          <a class="btn ghost" href="https://expo.dev/artifacts/eas/9AEFf9AzP5Psq5_exLY1WpzzEM-6l1PxRF-rDFKVUL0.apk">Download for Android</a>
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest/95 border-b border-light-outline-variant/60 shadow-[0_4px_20px_rgba(38,34,32,0.04)]">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="#hero" class="flex items-center gap-gutter-sm">
+          <div class="w-11 h-11 rounded-md bg-light-surface-container-lowest shadow-[0_4px_12px_rgba(38,34,32,0.08)] flex items-center justify-center overflow-hidden border border-light-outline-variant/40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlhaqNY8SIYlMxCLOTv1DhDl4KxJNBb2bXsu9Gwl1AjRehO4bkpi4jBb-Y8RhWeU0qNgTPTdf9C-x_hS2DLBxePOkvRsSzFPmOvN-2cuXl0DUcST0xxjvBoDV9mBd3baZNrlhK0HSi4Lnj703HxEwSr66MUXHdxDRzD4nLUBgomiPMWZV6uRq9aXIQnW-F2eFSUoMj93z3ZzkqBT0M1Eu7M4x6a_eLG6OdanFzz_SZ4YGhKHiEykaW" alt="MyRoots 3D keepsake book" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">MyRoots</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Family Storybook · Beta</span>
+          </div>
+        </a>
+
+        <nav aria-label="Landing page sections" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="#how-it-works" class="min-h-12 px-gutter-md py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">How it works</span>
+          </a>
+          <a href="#languages" class="min-h-12 px-gutter-md py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Languages</span>
+          </a>
+          <a href="#privacy" class="min-h-12 px-gutter-md py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Privacy</span>
+          </a>
+          <a href="#faq" class="min-h-12 px-gutter-md py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">FAQ</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://heritage.expo.app" class="inline-flex items-center justify-center gap-gutter-xs min-h-12 px-gutter-lg py-2.5 rounded-full bg-light-primary text-light-on-primary shadow-[0_6px_18px_rgba(148,75,52,0.22)] hover:bg-light-primary-container active:scale-[0.98] transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Open web app</span>
+          </a>
         </div>
-        <p class="note">Free beta. On iPhone, use the web app.</p>
       </div>
-      <div class="welcome" aria-label="Welcome in four languages">
-        <div><strong>Ẹ káàbọ̀</strong><span>Yoruba</span></div>
-        <div><strong>Nnọọ</strong><span>Igbo</span></div>
-        <div><strong>Barka da zuwa</strong><span>Hausa</span></div>
-        <div><strong>Welcome, abeg sit down</strong><span>Pidgin</span></div>
+    </header>
+
+    <main class="flex flex-col">
+
+      <!-- 1. HERO -->
+      <section id="hero" class="max-w-[1200px] w-full mx-auto px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/60">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">auto_stories</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">For families in Nigeria and across the diaspora</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">
+            Save your elders&#39; stories in their own words, before they fade
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+            Record your parents and grandparents speaking Yoruba, Igbo, Hausa, or Pidgin. MyRoots turns their voice into a written transcript, a clear English translation, and a keepsake PDF family storybook.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <a href="https://heritage.expo.app" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-14 px-gutter-xl py-3.5 rounded-full bg-light-primary text-light-on-primary shadow-[0_8px_20px_rgba(148,75,52,0.24),inset_0_1px_0_rgba(255,255,255,0.22)] hover:bg-light-primary-container active:scale-[0.98] transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">language</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Open web app</span>
+            </a>
+
+            <a href="https://expo.dev/artifacts/eas/9AEFf9AzP5Psq5_exLY1WpzzEM-6l1PxRF-rDFKVUL0.apk" rel="noopener" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-14 px-gutter-xl py-3.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-[0_4px_14px_rgba(38,34,32,0.06)] hover:bg-light-surface-container-low active:scale-[0.98] transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">android</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Download Android app</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_14px_38px_rgba(38,34,32,0.08),0_2px_8px_rgba(38,34,32,0.04)] flex flex-col gap-gutter-md">
+          <div class="rounded-lg overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlhaqNY8SIYlMxCLOTv1DhDl4KxJNBb2bXsu9Gwl1AjRehO4bkpi4jBb-Y8RhWeU0qNgTPTdf9C-x_hS2DLBxePOkvRsSzFPmOvN-2cuXl0DUcST0xxjvBoDV9mBd3baZNrlhK0HSi4Lnj703HxEwSr66MUXHdxDRzD4nLUBgomiPMWZV6uRq9aXIQnW-F2eFSUoMj93z3ZzkqBT0M1Eu7M4x6a_eLG6OdanFzz_SZ4YGhKHiEykaW" alt="Realistic 3D linen-bound MyRoots family storybook" class="w-full h-72 object-cover">
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="rounded-md overflow-hidden bg-light-surface-container-low p-gutter-sm flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUhh6pZ3ThUW4t5C0av4Xp9c-RGv5ZszMULhPiISYXJoy4W3yu7FEwWZHzlQPOEDjpKQG8Co30fraB3FlLZPnBPOmijOzxaBDhjNzs1jbTJ0e1Y5up9H8r-Rj8yIBgzA5eBkXuOCruj0m8N9uEfG6DcRtPGAXmroG8YLp0e4HczElrRtJfcg6ZW-1zJDDezGFIm7b4YimVBwR4fFzeTslG6votAvOZCAU2E51moeejIi2HkjQ" alt="Tactile 3D studio microphone" class="w-12 h-12 rounded-sm object-cover shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">One-tap voice recording</span>
+            </div>
+            <div class="rounded-md overflow-hidden bg-light-surface-container-low p-gutter-sm flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNrGYJQ-dXF0RpKY-_wy98p2xcSihMlBUbV0QgTUPZ0YYLAcJAg2qlNHj40YD2tQc3kcuC8nPmQIovk-vxenMlKFDgrPMumXCLiW-P4M6ijK0ctjuUvdAVwZ3b_SJxhlS2xS8DcNkQBO1MuFJUPsr-sWl57tm1V47qbXkdONY98wu-gFW1MddaexRguBS9u_SW5M-5AEhCMY2C5yH9niPMie2EmL23scFLIkPaJa-fjLfHuY9y" alt="3D sculpted family tree" class="w-12 h-12 rounded-sm object-cover shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Private family invite code</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. WHAT IS MYROOTS -->
+      <section id="what-is-myroots" class="bg-light-surface-container-low/70 border-y border-light-outline-variant/50 py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 rounded-xl overflow-hidden shadow-[0_12px_32px_rgba(38,34,32,0.08)] bg-light-surface-container-lowest p-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCt2v1S-GMogTn5SuKB5ZMM1ToN7hYvfVHMUXQyfptLMURJNMmL8K90rZGWAUW30WgJs3zfn8g7yVSXHPOyzt45JOg5ei2yB4vSE3fBhSpqvPR1jk-7TduYM_xPZihvZPZD-hvYfe7Kxin1CrQ8GdqKXiqC4UsP4YG8JPcZN8ZbVb4OzaJyjKz_zyaB2eyI46Bz7udmwL5F78vwXjKHoiXw_UBNI2RZmYV5yLYRWT1sFttekeXs1g" alt="Grandparent smiling on a sunlit veranda" class="w-full h-72 object-cover rounded-lg">
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">What is MyRoots</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+              A quiet home for your family&#39;s spoken history
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              MyRoots is built for adult children living abroad who want to preserve their parents&#39; and grandparents&#39; memories. Simply press record while an elder speaks in Yoruba, Igbo, Hausa, or Nigerian Pidgin—or upload a voice note they sent on WhatsApp.
+            </p>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              In moments, MyRoots writes out the original words, places a clear English translation beside them so younger relatives can follow along, and compiles every chapter into a printable PDF family storybook.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. THE PROBLEM -->
+      <section id="problem" class="max-w-[1200px] w-full mx-auto px-gutter-xl py-section">
+        <div class="bg-light-surface-container-lowest rounded-xl p-gutter-xl shadow-[0_12px_32px_rgba(38,34,32,0.06)] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Why it matters</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+              When families spread across the world, stories and languages slip away
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Many of us live in London, Toronto, Houston, or Dublin while our elders remain at home. Phone calls are brief, voice notes get buried in chat threads, and grandchildren grow up understanding less of the mother tongue every year.
+            </p>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Once an elder is gone, we realise we never wrote down how our grandparents met, what village proverbs they lived by, or the sound of their laughter.
+            </p>
+          </div>
+          <div class="lg:col-span-5 rounded-xl overflow-hidden bg-light-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC4_812S0kP2z--IeU7A_JbW-5iNLOwlXFsI0aPouRMpFycJZ_p17wH3I0VDTRfgC3pWbWDA2HsSMjPgSYmgxtYAXhaF1nQHOBqEO9d7D12ieBE3ons-sUVRBwlM1SG-EYXhwdYY93mUOoyZRH4U630TB7t7PsY-COvwbAibBYqsCkby-ft5j8P2ZtWTBWGswK26roCpWhty4hNZxI92tSjPi5DT969yRc0jXoW6Br3VqknGkk1" alt="Elder woman smiling warmly in traditional headwrap" class="w-full h-80 object-cover">
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HOW IT WORKS IN 4 SIMPLE STEPS -->
+      <section id="how-it-works" class="bg-light-surface-container-low/70 border-y border-light-outline-variant/50 py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">How it works</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Four calm steps from voice to keepsake book
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">mic</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Step 1</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Record or upload</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Tap one big record button during a visit or phone call, or upload an existing audio file.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">subtitles</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Step 2</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Transcribe</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                We turn the spoken Yoruba, Igbo, Hausa, or Pidgin audio into clean, readable text.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">translate</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Step 3</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Translate</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Read the original words side by side with a natural English translation and refine any names.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.06)] flex flex-col gap-gutter-md h-full">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">picture_as_pdf</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Step 4</span>
+              </div>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Build your storybook</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Export a bilingual PDF keepsake book and share your family shelf with relatives via an invite code.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. KEY FEATURES -->
+      <section id="features" class="max-w-[1200px] w-full mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Key features</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Everything your family needs, with nothing distracting
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">mic</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Audio upload &amp; recording</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              One large, unmistakable record button for live conversations, plus easy upload for MP3, M4A, or WhatsApp voice notes.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">record_voice_over</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Four Nigerian languages</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Built specifically for Yoruba, Igbo, Hausa, and Nigerian Pidgin so elders never have to switch to English.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">menu_book</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Side-by-side English translation</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Every paragraph sits beside its English meaning so children and cousins abroad can read and learn together.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">edit_note</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Simple story editor</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Give each memory a chapter title, correct family place names, and choose which stories go into your printed book.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">picture_as_pdf</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">PDF family storybook</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Compile your family&#39;s chapters into a clean, print-ready PDF keepsake book for birthdays, reunions, or framing.
+            </p>
+          </article>
+
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">diversity_1</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Private family invite code</h3>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Share one simple code like <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">OKAFOR-2026</span> so relatives can listen and add their own recordings.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. THE VALUE FOR FAMILIES -->
+      <section id="value" class="bg-light-surface-container-low/70 border-y border-light-outline-variant/50 py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_12px_32px_rgba(38,34,32,0.07)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNrGYJQ-dXF0RpKY-_wy98p2xcSihMlBUbV0QgTUPZ0YYLAcJAg2qlNHj40YD2tQc3kcuC8nPmQIovk-vxenMlKFDgrPMumXCLiW-P4M6ijK0ctjuUvdAVwZ3b_SJxhlS2xS8DcNkQBO1MuFJUPsr-sWl57tm1V47qbXkdONY98wu-gFW1MddaexRguBS9u_SW5M-5AEhCMY2C5yH9niPMie2EmL23scFLIkPaJa-fjLfHuY9y" alt="3D sculpted family tree keepsake" class="w-full h-72 object-cover rounded-lg">
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">The value for families</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+                More than an archive—a bridge across generations
+              </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-[0_4px_14px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Preserve heritage</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Keep idioms, family praise names, and village history intact.</p>
+              </div>
+              <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-[0_4px_14px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Connect generations</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Let grandchildren hear their grandparents&#39; voices alongside English.</p>
+              </div>
+              <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-[0_4px_14px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Give children a keepsake</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Turn everyday memories into a real storybook they can hold and print.</p>
+              </div>
+              <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-[0_4px_14px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Effortless for elders</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No typing or tiny menus—grandparents simply speak naturally.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. WHO IT IS FOR -->
+      <section id="who-it-is-for" class="max-w-[1200px] w-full mx-auto px-gutter-xl py-section flex flex-col gap-gutter-xl">
+        <div class="max-w-2xl flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Who it is for</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+            Designed so every generation in the family can take part
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_18px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Diaspora families</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Adult children in the UK, US, Canada, or Europe collecting stories during visits home or Sunday calls.
+            </p>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_18px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Grandparents</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Elders who feel most comfortable speaking in Yoruba, Igbo, Hausa, or Pidgin with large, clear buttons.
+            </p>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_18px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Parents</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Mothers and fathers organizing family chapters and printing keepsake books for the kids.
+            </p>
+          </article>
+          <article class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_18px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Young people</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Teenagers and young adults who want to learn their heritage language while listening to family history.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 8. LANGUAGES SUPPORTED WITH PROVERB EXAMPLES -->
+      <section id="languages" class="bg-light-surface-container-low/70 border-y border-light-outline-variant/50 py-section">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Languages supported</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Four Nigerian languages, paired with English
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Yoruba</span>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+                &#34;Ẹ káàbọ̀&#34;
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Welcome. Stories, names and proverbs, written down as they are spoken.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Igbo</span>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+                &#34;Nnọọ&#34;
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Welcome. Elders speak in Igbo, and the English sits right beside it.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Hausa</span>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+                &#34;Barka da zuwa&#34;
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Welcome. Hausa stories and sayings kept in your family&#39;s own words.
+              </p>
+            </article>
+
+            <article class="bg-light-surface-container-lowest rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-sm h-full">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Nigerian Pidgin</span>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">
+                &#34;Una welcome&#34;
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Welcome. Everyday Pidgin storytelling, just as your elders tell it.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. PRIVACY AND SAFETY + 10. HONEST BETA NOTE -->
+      <section id="privacy" class="max-w-[1200px] w-full mx-auto px-gutter-xl py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <article class="lg:col-span-7 bg-light-surface-container-lowest rounded-xl p-gutter-xl shadow-[0_10px_28px_rgba(38,34,32,0.06)] flex flex-col gap-gutter-md h-full">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Privacy &amp; safety</span>
+          </div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            Your family&#39;s stories stay private to your family
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            There is no public feed, no ads, and no strangers browsing your elders&#39; voices. Only relatives with your private family invite code can open your shelf, listen to recordings, or download your PDF storybook.
+          </p>
+        </article>
+
+        <article class="lg:col-span-5 bg-light-surface-container-low rounded-xl p-gutter-xl shadow-[0_6px_18px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-md h-full">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-light-on-surface-variant" aria-hidden="true">volunteer_activism</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Honest note · Currently in Beta</span>
+          </div>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            We are building MyRoots carefully with early families
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            MyRoots is in active beta. Transcripts and translations are machine drafts and can make mistakes, especially with regional accents and proverbs. That is why the Story Editor lets you check and correct every word and family name before you export your book.
+          </p>
+        </article>
+      </section>
+
+      <!-- 11. FAQ (6 QUESTIONS) -->
+      <section id="faq" class="bg-light-surface-container-low/70 border-y border-light-outline-variant/50 py-section">
+        <div class="max-w-[900px] mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Questions &amp; answers</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Frequently asked questions
+            </h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <details open class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_18px_rgba(38,34,32,0.05)]">
+              <summary class="min-h-12 flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>Do my grandparents need to install an app or create an account?</span>
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
+                No. They never need an account. You sign in once, then record them on your own phone during a visit or call, or upload a voice note they sent on WhatsApp.
+              </p>
+            </details>
+
+            <details class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_18px_rgba(38,34,32,0.05)]" open>
+              <summary class="min-h-12 flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>Which languages does MyRoots support right now?</span>
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
+                MyRoots supports Yoruba, Igbo, Hausa, and Nigerian Pidgin, with side-by-side English translations for every story.
+              </p>
+            </details>
+
+            <details class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_18px_rgba(38,34,32,0.05)]" open>
+              <summary class="min-h-12 flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>Can I fix a name, town, or proverb in the transcript?</span>
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
+                Yes. The built-in Story Editor lets you edit both the original-language transcript and the English translation before adding the chapter to your PDF storybook.
+              </p>
+            </details>
+
+            <details class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_18px_rgba(38,34,32,0.05)]" open>
+              <summary class="min-h-12 flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>How do other relatives join our family storybook?</span>
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
+                Every family shelf has a private invite code. Share that code with siblings, cousins, or aunties so they can listen, read, and contribute stories from anywhere in the world.
+              </p>
+            </details>
+
+            <details class="bg-light-surface-container-lowest rounded-lg p-gutter-lg shadow-[0_6px_18px_rgba(38,34,32,0.05)]" open>
+              <summary class="min-h-12 flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface">
+                <span>Can we print the PDF family storybook?</span>
+                <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant shrink-0" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant pt-gutter-sm text-pretty">
+                Yes. The exported PDF has a cover and a page for each chapter, with the original words and the English translation, so you can read it on a tablet or print and bind it as a gift.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. FINAL CALL TO ACTION & SIMPLE FOOTER -->
+      <section id="final-cta" class="max-w-[1200px] w-full mx-auto px-gutter-xl py-section">
+        <div class="bg-light-surface-container-lowest rounded-xl p-gutter-xl shadow-[0_14px_36px_rgba(38,34,32,0.07)] flex flex-col items-center text-center gap-gutter-lg">
+          <div class="w-24 h-24 rounded-xl bg-light-surface-container-low overflow-hidden shadow-[0_8px_20px_rgba(38,34,32,0.08)]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlhaqNY8SIYlMxCLOTv1DhDl4KxJNBb2bXsu9Gwl1AjRehO4bkpi4jBb-Y8RhWeU0qNgTPTdf9C-x_hS2DLBxePOkvRsSzFPmOvN-2cuXl0DUcST0xxjvBoDV9mBd3baZNrlhK0HSi4Lnj703HxEwSr66MUXHdxDRzD4nLUBgomiPMWZV6uRq9aXIQnW-F2eFSUoMj93z3ZzkqBT0M1Eu7M4x6a_eLG6OdanFzz_SZ4YGhKHiEykaW" alt="MyRoots keepsake family book" class="w-full h-full object-cover">
+          </div>
+          <div class="max-w-xl flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Record your first family story today
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Start on the web or download the Android app. Five minutes of your elder&#39;s voice can become a treasure for decades.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+            <a href="https://heritage.expo.app" class="inline-flex items-center justify-center gap-gutter-sm min-h-14 px-gutter-xl py-3.5 rounded-full bg-light-primary text-light-on-primary shadow-[0_8px_20px_rgba(148,75,52,0.24)] hover:bg-light-primary-container active:scale-[0.98] transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">language</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Open web app</span>
+            </a>
+            <a href="https://expo.dev/artifacts/eas/9AEFf9AzP5Psq5_exLY1WpzzEM-6l1PxRF-rDFKVUL0.apk" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm min-h-14 px-gutter-xl py-3.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shadow-[0_4px_14px_rgba(38,34,32,0.06)] hover:bg-light-surface-container-low active:scale-[0.98] transition-transform duration-state-change">
+              <span class="material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">android</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Download Android app</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="border-t border-light-outline-variant/60 bg-light-surface-container-low/50 py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          MyRoots · Preserving Yoruba, Igbo, Hausa, and Pidgin family stories
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+          Private family keepsake · Public Beta
+        </span>
       </div>
-    </div>
-  </div>
-</header>
+    </footer>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">How it works</div>
-    <h2>From a phone call to a book on the shelf</h2>
-    <p class="intro">Built for sons and daughters abroad who want their parents' and grandparents' stories before they are lost.</p>
-    <ol class="steps">
-      <li><h3>Record or upload</h3><p>Record in the app, or upload a voice note or call recording you already have. You can also type or paste a story.</p></li>
-      <li><h3>Get the transcript</h3><p>The story is written out in the language it was told, with tone marks. You can correct any word.</p></li>
-      <li><h3>Read it in English</h3><p>An English translation sits beside the original, so cousins who don't speak the language can follow along.</p></li>
-      <li><h3>Make the storybook</h3><p>Collect the stories into a PDF family storybook to share, print and pass down.</p></li>
-    </ol>
   </div>
-</section>
 
-<section class="band">
-  <div class="wrap">
-    <div class="kicker">An example</div>
-    <h2>The proverb stays. The meaning travels.</h2>
-    <p class="intro">A line from a Yoruba interview, as it appears in the app.</p>
-    <div class="demo">
-      <div class="panel" lang="yo"><div class="tag">Yoruba, as spoken</div><p>Ọmọ tí a kò kọ́ ni yóò gbé ilé tí a kọ́ tà.</p></div>
-      <div class="panel en"><div class="tag">English</div><p>The child who is not taught will sell the house that was built.</p><small>Translations are a first draft. Check them with someone who speaks the language.</small></div>
-    </div>
-  </div>
-</section>
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+      anchor.addEventListener('click', function (e) {
+        var targetId = anchor.getAttribute('href');
+        if (targetId && targetId.length > 1) {
+          var targetEl = document.querySelector(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth' });
+          }
+        }
+      });
+    });
+  </script>
 
-<section>
-  <div class="wrap">
-    <div class="kicker">Languages</div>
-    <h2>Four languages, to start</h2>
-    <p class="intro">We are testing with families now. Accuracy differs by language, and your feedback decides what we improve first.</p>
-    <div class="langs">
-      <div class="lang"><h3>Yoruba</h3><p>Tone marks kept where the speech is clear.</p></div>
-      <div class="lang"><h3>Igbo</h3><p>Early support, being tested.</p></div>
-      <div class="lang"><h3>Hausa</h3><p>Early support, being tested.</p></div>
-      <div class="lang"><h3>Nigerian Pidgin</h3><p>Early support, being tested.</p></div>
-    </div>
-  </div>
-</section>
 
-<section class="band">
-  <div class="wrap honest">
-    <div>
-      <div class="kicker">Honest about the beta</div>
-      <h2>This is an early version</h2>
-    </div>
-    <ul>
-      <li>Machine transcripts can miss words. You can edit every transcript before it goes in the book.</li>
-      <li>Recordings stay private to your family group.</li>
-      <li>Please tell us what breaks. Your first recording is the most useful test we have.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="final" id="get-it">
-  <div class="wrap">
-    <h2>Record one story this week.</h2>
-    <p class="lede">Start with a single question: "Tell me about the house you grew up in."</p>
-    <div class="cta">
-      <a class="btn primary" href="https://heritage.expo.app">Open the web app</a>
-      <a class="btn ghost" href="https://expo.dev/artifacts/eas/9AEFf9AzP5Psq5_exLY1WpzzEM-6l1PxRF-rDFKVUL0.apk">Download for Android</a>
-    </div>
-  </div>
-</section>
-
-<footer><div class="wrap">MyRoots family stories. Beta.</div></footer>
-</body>
-</html>
+</body></html>

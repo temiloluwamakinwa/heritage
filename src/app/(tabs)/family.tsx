@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Share, Text, View } from 'react-native';
+import { ScrollView, Share, View } from 'react-native';
 
-import { Button, Card, Field, Heading } from '../../components/ui';
+import { Button, Card, Field, Heading, Text } from '../../components/ui';
 import { createFamily, joinFamily, memberCount } from '../../lib/api';
 import { errorMessage, notify } from '../../lib/notify';
 import { useApp } from '../../lib/session';
-import { colors, space } from '../../lib/theme';
+import { colors, fonts, space } from '../../lib/theme';
 
 export default function FamilyScreen() {
   const { family, refreshFamily, signOut, session } = useApp();
@@ -51,7 +51,7 @@ export default function FamilyScreen() {
           <Heading sub="Everyone in this circle can listen to, fix and add stories.">{family.name}</Heading>
           <Card>
             <Text style={{ color: colors.muted, fontWeight: '600' }}>Invite code</Text>
-            <Text style={{ fontSize: 32, fontWeight: '900', letterSpacing: 4, color: colors.primary, marginVertical: 8 }}>
+            <Text style={{ fontFamily: fonts.mono, fontSize: 34, letterSpacing: 4, color: colors.primary, marginVertical: 8 }}>
               {family.invite_code}
             </Text>
             <Text style={{ color: colors.muted, marginBottom: space.md }}>
@@ -69,12 +69,12 @@ export default function FamilyScreen() {
         <>
           <Heading sub="A family circle keeps your recordings and book together.">Family circle</Heading>
           <Card>
-            <Text style={{ fontWeight: '800', fontSize: 17, color: colors.ink, marginBottom: space.sm }}>Create a new circle</Text>
+            <Text style={{ fontFamily: fonts.headingSemi, fontSize: 22, color: colors.ink, marginBottom: space.sm }}>Create a new circle</Text>
             <Field label="Family name" value={name} onChangeText={setName} placeholder="The Adeyemi Family" />
             <Button title="Create" onPress={create} loading={busy} />
           </Card>
           <Card>
-            <Text style={{ fontWeight: '800', fontSize: 17, color: colors.ink, marginBottom: space.sm }}>Join with a code</Text>
+            <Text style={{ fontFamily: fonts.headingSemi, fontSize: 22, color: colors.ink, marginBottom: space.sm }}>Join with a code</Text>
             <Field label="Invite code" value={code} onChangeText={setCode} autoCapitalize="characters" placeholder="ABC123" />
             <Button title="Join" variant="secondary" onPress={join} loading={busy} />
           </Card>

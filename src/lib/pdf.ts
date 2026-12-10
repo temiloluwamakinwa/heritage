@@ -42,17 +42,17 @@ export function buildBookHtml(title: string, familyName: string, stories: Story[
 <html><head><meta charset="utf-8"/>
 <style>
   @page { margin: 22mm 18mm; }
-  body { font-family: Georgia, 'Times New Roman', serif; color: #2B1D14; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #262220; }
   .cover { text-align: center; padding-top: 38vh; page-break-after: always; }
-  .cover h1 { font-size: 40px; margin: 0 0 12px; color: #9A3B1F; }
-  .cover p { font-size: 18px; color: #7A6A5C; }
-  h2.chapter { font-size: 26px; color: #9A3B1F; border-bottom: 2px solid #D9A441; padding-bottom: 6px; margin-top: 36px; page-break-before: always; }
+  .cover h1 { font-size: 40px; margin: 0 0 12px; color: #944B34; }
+  .cover p { font-size: 18px; color: #5E5752; }
+  h2.chapter { font-size: 26px; color: #944B34; border-bottom: 2px solid #DDD5CB; padding-bottom: 6px; margin-top: 36px; page-break-before: always; }
   .story { margin: 22px 0; page-break-inside: avoid; }
   h3 { font-size: 19px; margin: 0; }
-  .by { font-size: 13px; color: #7A6A5C; margin-bottom: 10px; font-style: italic; }
+  .by { font-size: 13px; color: #5E5752; margin-bottom: 10px; font-style: italic; }
   .cols { display: flex; gap: 22px; }
   .col { flex: 1; }
-  .label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #2F5D50; margin-bottom: 4px; }
+  .label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #5E5752; margin-bottom: 4px; }
   p { font-size: 14px; line-height: 1.6; margin: 0; }
 </style></head>
 <body>

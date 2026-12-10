@@ -1,13 +1,14 @@
 import { Redirect, Tabs } from 'expo-router';
 import React, { useEffect } from 'react';
-import { Text, type ColorValue } from 'react-native';
+import { type ColorValue } from 'react-native';
 
+import { Text } from '../../components/ui';
 import { flushQueue } from '../../lib/queue';
 import { useApp } from '../../lib/session';
-import { colors } from '../../lib/theme';
+import { colors, fonts } from '../../lib/theme';
 
 function icon(glyph: string) {
-  return ({ color }: { color: ColorValue }) => <Text style={{ fontSize: 20, color }}>{glyph}</Text>;
+  return ({ color }: { color: ColorValue }) => <Text style={{ fontSize: 22, color }}>{glyph}</Text>;
 }
 
 export default function TabsLayout() {
@@ -26,10 +27,12 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerStyle: { backgroundColor: colors.bg },
-        headerTitleStyle: { color: colors.ink },
+        headerTitleStyle: { color: colors.ink, fontFamily: fonts.headingSemi, fontSize: 22 },
+        headerShadowVisible: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border },
+        tabBarLabelStyle: { fontFamily: fonts.bodyBold, fontSize: 13 },
+        tabBarStyle: { backgroundColor: colors.card, borderTopColor: colors.border, minHeight: 64, paddingTop: 6 },
         sceneStyle: { backgroundColor: colors.bg },
       }}
     >

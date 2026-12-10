@@ -2,15 +2,15 @@ import * as DocumentPicker from 'expo-document-picker';
 import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from 'expo-audio';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
-import { Platform, ScrollView, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
 
-import { Button, Card, Chip, Field, Heading } from '../../components/ui';
+import { Button, Card, Chip, Field, Heading, Text } from '../../components/ui';
 import { errorMessage, notify } from '../../lib/notify';
 import { PROMPTS } from '../../lib/prompts';
 import { enqueueRecording, flushQueue } from '../../lib/queue';
 import { useApp } from '../../lib/session';
 import { supabase } from '../../lib/supabase';
-import { colors, space } from '../../lib/theme';
+import { colors, fonts, radiusXl, shadow, space } from '../../lib/theme';
 import { LANGUAGES, type LanguageCode } from '../../lib/types';
 
 function fmt(ms: number) {
@@ -176,7 +176,7 @@ export default function Record() {
     <ScrollView contentContainerStyle={{ padding: space.md, maxWidth: 720, width: '100%', alignSelf: 'center' }}>
       <Heading sub="Pick a language and a question, then tap the big button and let them talk.">Record a story</Heading>
 
-      <Text style={{ fontWeight: '700', color: colors.muted, marginBottom: 6 }}>Language spoken</Text>
+      <Text style={{ fontWeight: '700', color: colors.muted, marginBottom: 6, fontSize: 15 }}>Language spoken</Text>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: space.sm }}>
         {LANGUAGES.map((l) => (
           <Chip key={l.code} label={`${l.label}`} selected={language === l.code} onPress={() => setLanguage(l.code)} />
@@ -185,22 +185,43 @@ export default function Record() {
 
       <Field label="Storyteller's name" value={teller} onChangeText={setTeller} placeholder="e.g. Grandma Folake" />
 
-      <Text style={{ fontWeight: '700', color: colors.muted, marginBottom: 6 }}>Question to ask</Text>
+      <Text style={{ fontWeight: '700', color: colors.muted, marginBottom: 6, fontSize: 15 }}>Question to ask</Text>
       {PROMPTS.map((p) => (
         <Chip key={p.id} label={p.text.length > 52 ? `${p.text.slice(0, 50)}…` : p.text} selected={promptId === p.id} onPress={() => setPromptId(p.id)} />
       ))}
 
-      <Card style={{ marginTop: space.md, alignItems: 'center' }}>
-        <Text style={{ fontSize: 17, color: colors.ink, textAlign: 'center', lineHeight: 25, marginBottom: space.md }}>{prompt.text}</Text>
-        <Text style={{ fontSize: 34, fontWeight: '800', color: recording ? colors.danger : colors.ink, marginBottom: space.md }}>
+      <Card style={{ marginTop: space.md, alignItems: 'center', paddingVertical: space.lg, borderRadius: radiusXl }}>
+        <Text style={{ fontFamily: fonts.headingSemi, fontSize: 22, color: colors.ink, textAlign: 'center', lineHeight: 28, marginBottom: space.md }}>
+          {prompt.text}
+        </Text>
+        <Text style={{ fontFamily: fonts.mono, fontSize: 38, color: recording ? colors.danger : colors.ink, marginBottom: space.md }}>
           {fmt(elapsed)}
         </Text>
-        {recording ? (
-          <Button title="Stop and save" variant="danger" onPress={stop} style={{ alignSelf: 'stretch' }} />
-        ) : (
-          <Button title="Start recording" onPress={start} loading={saving} style={{ alignSelf: 'stretch' }} />
-        )}
-        <Text style={{ color: colors.muted, fontSize: 12, marginTop: space.md, textAlign: 'center' }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={recording ? 'Stop and save' : 'Start recording'}
+          onPress={recording ? stop : start}
+          disabled={saving}
+          style={({ pressed }) => [
+            {
+              width: 132,
+              height: 132,
+              borderRadius: 66,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: recording ? colors.danger : colors.primary,
+              opacity: saving ? 0.6 : pressed ? 0.9 : 1,
+              transform: [{ scale: pressed ? 0.97 : 1 }],
+            },
+            shadow.lg,
+          ]}
+        >
+          {saving ? <ActivityIndicator color={colors.primaryText} /> : <Text style={{ fontSize: 44 }}>{recording ? '⏹' : '🎙'}</Text>}
+        </Pressable>
+        <Text style={{ fontWeight: '700', fontSize: 18, color: colors.ink, marginTop: space.md }}>
+          {recording ? 'Tap to stop and save' : 'Tap to start recording'}
+        </Text>
+        <Text style={{ color: colors.muted, fontSize: 14, marginTop: space.sm, textAlign: 'center', lineHeight: 20 }}>
           Works offline. If there is no signal, the recording waits on your phone and uploads later.
         </Text>
       </Card>
@@ -223,8 +244,8 @@ export default function Record() {
           value={pasted}
           onChangeText={setPasted}
           placeholder="Type or paste the story text here."
-          placeholderTextColor={colors.muted}
-          style={{ minHeight: 140, borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12, fontSize: 16, color: colors.ink, textAlignVertical: 'top', marginBottom: space.sm, backgroundColor: colors.card }}
+          placeholderTextColor={colors.outline}
+          style={{ minHeight: 140, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 14, fontSize: 17, fontFamily: fonts.body, color: colors.ink, textAlignVertical: 'top', marginBottom: space.sm, backgroundColor: colors.card }}
         />
         <Button title="Save this story" variant="secondary" onPress={saveText} loading={busy === 'text'} />
       </Card>

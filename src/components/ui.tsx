@@ -3,15 +3,27 @@ import {
   ActivityIndicator,
   Pressable,
   StyleSheet,
-  Text,
+  Text as RNText,
   TextInput,
   View,
   type StyleProp,
   type TextInputProps,
+  type TextProps,
+  type TextStyle,
   type ViewStyle,
 } from 'react-native';
 
-import { colors, radius, space } from '../lib/theme';
+import { colors, fonts, radius, shadow, space } from '../lib/theme';
+
+// Drop-in replacement for react-native's Text that uses the MyRoots fonts.
+// Bold text gets PT Sans Bold; a style can set its own fontFamily to override.
+// Fonts do not support synthetic weights, so fontWeight is cleared to avoid doubling.
+export function Text({ style, ...props }: TextProps) {
+  const flat = (StyleSheet.flatten(style) ?? {}) as TextStyle;
+  const bold = flat.fontWeight === 'bold' || (flat.fontWeight !== undefined && Number(flat.fontWeight) >= 600);
+  const fontFamily = flat.fontFamily ?? (bold ? fonts.bodyBold : fonts.body);
+  return <RNText {...props} style={[style, { fontFamily, fontWeight: 'normal' }]} />;
+}
 
 export function Button({
   title,
@@ -29,8 +41,8 @@ export function Button({
   style?: StyleProp<ViewStyle>;
 }) {
   const bg =
-    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : variant === 'secondary' ? colors.soft : 'transparent';
-  const fg = variant === 'primary' || variant === 'danger' ? colors.primaryText : colors.primary;
+    variant === 'primary' ? colors.primary : variant === 'danger' ? colors.danger : variant === 'secondary' ? colors.softer : 'transparent';
+  const fg = variant === 'primary' || variant === 'danger' ? colors.primaryText : variant === 'secondary' ? colors.ink : colors.primary;
   return (
     <Pressable
       accessibilityRole="button"
@@ -38,7 +50,8 @@ export function Button({
       disabled={disabled || loading}
       style={({ pressed }) => [
         styles.btn,
-        { backgroundColor: bg, opacity: disabled ? 0.5 : pressed ? 0.85 : 1 },
+        variant === 'primary' && shadow.sm,
+        { backgroundColor: bg, opacity: disabled ? 0.5 : pressed ? 0.88 : 1, transform: [{ scale: pressed ? 0.99 : 1 }] },
         variant === 'ghost' && { borderWidth: 1, borderColor: colors.border },
         style,
       ]}
@@ -56,7 +69,11 @@ export function Field({ label, ...props }: TextInputProps & { label: string }) {
   return (
     <View style={{ marginBottom: space.md }}>
       <Text style={styles.label}>{label}</Text>
-      <TextInput placeholderTextColor={colors.muted} {...props} style={[styles.input, props.style]} />
+      <TextInput
+        placeholderTextColor={colors.outline}
+        {...props}
+        style={[styles.input, props.style]}
+      />
     </View>
   );
 }
@@ -72,6 +89,7 @@ export function Chip({
 }) {
   return (
     <Pressable
+      accessibilityRole="button"
       onPress={onPress}
       style={[styles.chip, selected && { backgroundColor: colors.primary, borderColor: colors.primary }]}
     >
@@ -91,30 +109,33 @@ export function Heading({ children, sub }: { children: React.ReactNode; sub?: st
 
 export const styles = StyleSheet.create({
   btn: {
-    minHeight: 48,
+    minHeight: 52,
     borderRadius: radius,
-    paddingHorizontal: space.md,
+    paddingHorizontal: space.lg,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  btnText: { fontSize: 16, fontWeight: '700' },
+  btnText: { fontSize: 17, fontWeight: '700' },
   card: {
     backgroundColor: colors.card,
-    borderRadius: radius,
-    borderWidth: 1,
-    borderColor: colors.border,
+    borderRadius: radius + 4,
     padding: space.md,
     marginBottom: space.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    ...shadow.sm,
   },
-  label: { fontSize: 13, fontWeight: '600', color: colors.muted, marginBottom: 6 },
+  label: { fontSize: 14, fontWeight: '700', color: colors.muted, marginBottom: 6 },
   input: {
     backgroundColor: colors.card,
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 16,
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    minHeight: 52,
+    fontSize: 17,
+    fontFamily: fonts.body,
     color: colors.ink,
   },
   chip: {
@@ -122,12 +143,14 @@ export const styles = StyleSheet.create({
     borderColor: colors.border,
     backgroundColor: colors.card,
     borderRadius: 999,
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    minHeight: 44,
+    justifyContent: 'center',
     marginRight: 8,
     marginBottom: 8,
   },
-  chipText: { fontSize: 14, color: colors.ink, fontWeight: '600' },
-  h1: { fontSize: 26, fontWeight: '800', color: colors.ink },
-  sub: { fontSize: 15, color: colors.muted, marginTop: 4, lineHeight: 21 },
+  chipText: { fontSize: 15, color: colors.ink, fontWeight: '700' },
+  h1: { fontFamily: fonts.heading, fontSize: 30, lineHeight: 34, color: colors.ink },
+  sub: { fontSize: 17, color: colors.muted, marginTop: 6, lineHeight: 25 },
 });
