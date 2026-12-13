@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import {
   ActivityIndicator,
@@ -65,16 +66,34 @@ export function Card({ children, style }: { children: React.ReactNode; style?: S
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
-export function Field({ label, ...props }: TextInputProps & { label: string }) {
+export function Field({ label, right, ...props }: TextInputProps & { label: string; right?: React.ReactNode }) {
   return (
     <View style={{ marginBottom: space.md }}>
       <Text style={styles.label}>{label}</Text>
-      <TextInput
-        placeholderTextColor={colors.outline}
-        {...props}
-        style={[styles.input, props.style]}
-      />
+      <View>
+        <TextInput
+          placeholderTextColor={colors.outline}
+          {...props}
+          style={[styles.input, right ? { paddingRight: 48 } : null, props.style]}
+        />
+        {right ? <View style={styles.fieldRight}>{right}</View> : null}
+      </View>
     </View>
+  );
+}
+
+// An eye / eye-off button to drop into a password Field's `right` slot.
+export function PasswordToggle({ visible, onToggle }: { visible: boolean; onToggle: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={visible ? 'Hide password' : 'Show password'}
+      hitSlop={8}
+      onPress={onToggle}
+      style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+    >
+      <Ionicons name={visible ? 'eye-off-outline' : 'eye-outline'} size={22} color={colors.muted} />
+    </Pressable>
   );
 }
 
@@ -126,6 +145,14 @@ export const styles = StyleSheet.create({
     ...shadow.sm,
   },
   label: { fontSize: 14, fontWeight: '700', color: colors.muted, marginBottom: 6 },
+  fieldRight: {
+    position: 'absolute',
+    right: 2,
+    top: 0,
+    bottom: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
   input: {
     backgroundColor: colors.card,
     borderWidth: 1,

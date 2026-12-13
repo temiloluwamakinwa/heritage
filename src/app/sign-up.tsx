@@ -1,9 +1,9 @@
 import { Redirect, router } from 'expo-router';
 import React, { useState } from 'react';
-import { Platform, Pressable, View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { AuthShell, Notice } from '../components/AuthShell';
-import { Button, Field, Text } from '../components/ui';
+import { Button, Field, PasswordToggle, Text } from '../components/ui';
 import { errorMessage, notify } from '../lib/notify';
 import { useApp } from '../lib/session';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
@@ -68,17 +68,30 @@ export default function SignUp() {
       {!isSupabaseConfigured && <Notice>This build has no backend configured yet. Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.</Notice>}
       <Field label="Full name" value={name} onChangeText={setName} autoCapitalize="words" autoComplete="name" />
       <Field label="Email address" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-      <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry={!show} autoCapitalize="none" autoComplete="new-password" />
+      <Field
+        label="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry={!show}
+        autoCapitalize="none"
+        autoComplete="new-password"
+        right={<PasswordToggle visible={show} onToggle={() => setShow(!show)} />}
+      />
       <Text style={{ color: colors.muted, fontSize: 14, marginTop: -space.sm, marginBottom: space.md }}>Use at least {MIN_PASSWORD} characters.</Text>
-      <Field label="Confirm password" value={confirm} onChangeText={setConfirm} secureTextEntry={!show} autoCapitalize="none" autoComplete="new-password" />
+      <Field
+        label="Confirm password"
+        value={confirm}
+        onChangeText={setConfirm}
+        secureTextEntry={!show}
+        autoCapitalize="none"
+        autoComplete="new-password"
+        right={<PasswordToggle visible={show} onToggle={() => setShow(!show)} />}
+      />
       {mismatch && (
         <Text style={{ color: colors.danger, fontSize: 14, marginTop: -space.sm, marginBottom: space.md }}>
           Passwords do not match yet. Please check both fields.
         </Text>
       )}
-      <Pressable accessibilityRole="button" onPress={() => setShow(!show)} style={{ minHeight: 44, justifyContent: 'center', marginBottom: space.sm }}>
-        <Text style={{ color: colors.primary, fontSize: 16 }}>{show ? 'Hide passwords' : 'Show passwords'}</Text>
-      </Pressable>
       <Button title="Create account" onPress={submit} loading={busy} />
       <Button variant="ghost" style={{ marginTop: space.sm }} title="I already have an account, sign in" onPress={() => router.replace('/sign-in')} />
       <Text style={{ color: colors.muted, fontSize: 14, marginTop: space.lg, lineHeight: 21 }}>

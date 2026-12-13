@@ -2,7 +2,7 @@ import { Redirect, router } from 'expo-router';
 import React, { useState } from 'react';
 
 import { AuthShell, Notice } from '../components/AuthShell';
-import { Button, Field, Text } from '../components/ui';
+import { Button, Field, PasswordToggle, Text } from '../components/ui';
 import { errorMessage, notify } from '../lib/notify';
 import { useApp } from '../lib/session';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
@@ -12,6 +12,7 @@ export default function SignIn() {
   const { session } = useApp();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
 
   if (session) return <Redirect href="/(tabs)" />;
@@ -42,7 +43,14 @@ export default function SignIn() {
     <AuthShell title="Welcome back" subtitle="Sign in to open your family shelf.">
       {!isSupabaseConfigured && <Notice>This build has no backend configured yet. Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY.</Notice>}
       <Field label="Email" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" autoComplete="email" />
-      <Field label="Password" value={password} onChangeText={setPassword} secureTextEntry autoComplete="password" />
+      <Field
+        label="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry={!show}
+        autoComplete="password"
+        right={<PasswordToggle visible={show} onToggle={() => setShow(!show)} />}
+      />
       <Button title="Sign in" onPress={submit} loading={busy} />
       <Button variant="ghost" style={{ marginTop: space.sm }} title="Create a new account" onPress={() => router.replace('/sign-up')} />
       <Text style={{ color: colors.muted, fontSize: 14, marginTop: space.lg, lineHeight: 21 }}>
