@@ -66,3 +66,31 @@ export async function memberCount(familyId: string): Promise<number> {
   if (error) throw error;
   return count ?? 0;
 }
+
+export type FamilyMember = { user_id: string; role: 'owner' | 'member'; joined_at: string };
+
+export async function listMembers(familyId: string): Promise<FamilyMember[]> {
+  const { data, error } = await supabase
+    .from('family_members')
+    .select('user_id, role, joined_at')
+    .eq('family_id', familyId)
+    .order('joined_at');
+  if (error) throw error;
+  return (data ?? []) as FamilyMember[];
+}
+
+export async function regenerateInviteCode(familyId: string): Promise<Family> {
+  const { data, error } = await supabase.rpc('regenerate_invite_code', { fid: familyId });
+  if (error) throw error;
+  return data as Family;
+}
+
+export async function leaveFamily(familyId: string): Promise<void> {
+  const { error } = await supabase.rpc('leave_family', { fid: familyId });
+  if (error) throw error;
+}
+
+export async function removeMember(familyId: string, userId: string): Promise<void> {
+  const { error } = await supabase.rpc('remove_family_member', { fid: familyId, target_user: userId });
+  if (error) throw error;
+}

@@ -11,15 +11,30 @@
 // Swap providers by changing these secrets; the app does not change.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const cors = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
+// Only the app's own origins get a CORS grant. A bearer token in the Authorization
+// header (not a cookie) is what actually gates access, so this mainly stops a
+// random webpage from quietly riding a signed-in user's token in their browser.
+const ALLOWED_ORIGINS = new Set([
+  'https://heritage.expo.app',
+  'http://localhost:8081',
+  'http://localhost:19006',
+  'http://localhost:3000',
+]);
 
-const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
+function corsFor(req: Request) {
+  const origin = req.headers.get('origin');
+  return {
+    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://heritage.expo.app',
+    'Vary': 'Origin',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  };
+}
 
 Deno.serve(async (req) => {
+  const cors = corsFor(req);
+  const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
+
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
 
   const url = Deno.env.get('SUPABASE_URL')!;

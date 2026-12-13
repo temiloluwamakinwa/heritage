@@ -34,6 +34,9 @@ jobs:
       - name: Export web build
         run: npx expo export --platform web
 
+      - name: Strip source maps (don't ship full readable source publicly)
+        run: find dist -name '*.map' -delete
+
       - name: Add the landing page at /landing
         run: |
           mkdir -p dist/landing
