@@ -1,0 +1,41 @@
+name: Fetch landing page images (one-off)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download generated images into landing/images/
+        run: |
+          mkdir -p landing/images
+          set -e
+
+          curl -fL -o landing/images/book-closed.png "https://elevenlabsusercontent.com/database/workspace/24b58d93d22d41c4b0586d9835bed355/content_generation/rnIa1VtP4IysQgGvdRKz/MfToyrNTDXLvTFv33wQu/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_gpt-image-2-5-sunburst_A%20photorealisti_2026-12-14T11%3A12%3A39.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_gpt-image-2-5-sunburst_A%2520photorealisti_2026-12-14T11%253A12%253A39.png&Expires=1797256800&KeyName=assets-cdn-key-1&Signature=ZtkKYlQEykEfp-RN2ft8qpXQE5Y="
+
+          curl -fL -o landing/images/book-open.png "https://elevenlabsusercontent.com/database/workspace/24b58d93d22d41c4b0586d9835bed355/content_generation/4y98C5rUyikkzES1HczW/LfxV21oWQzdVAq4ft26X/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_gpt-image-2-5-sunburst_A%20photorealisti_2026-12-14T11%3A12%3A58.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_gpt-image-2-5-sunburst_A%2520photorealisti_2026-12-14T11%253A12%253A58.png&Expires=1797256800&KeyName=assets-cdn-key-1&Signature=JG04MbCr7toy7lk2AKaso3dFzV4="
+
+          curl -fL -o landing/images/icon-mic.png "https://elevenlabsusercontent.com/database/workspace/24b58d93d22d41c4b0586d9835bed355/content_generation/QQQkNw3D6fDUjQjWXGx5/gWzad6KMH6Q6AGWp2pOI/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_gpt-image-2-5-sunburst_A%20photorealisti_2026-12-14T11%3A12%3A55.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_gpt-image-2-5-sunburst_A%2520photorealisti_2026-12-14T11%253A12%253A55.png&Expires=1797256800&KeyName=assets-cdn-key-1&Signature=fRX15MXW4A0fVpIA-mOC3pn1q6g="
+
+          curl -fL -o landing/images/icon-family-tree.png "https://elevenlabsusercontent.com/database/workspace/24b58d93d22d41c4b0586d9835bed355/content_generation/YcrWK9vFEqK4Iyk9j0v1/C3sHAd3fMOrGKvbcvrQd/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_gpt-image-2-5-sunburst_A%20photorealisti_2026-12-14T11%3A13%3A04.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_gpt-image-2-5-sunburst_A%2520photorealisti_2026-12-14T11%253A13%253A04.png&Expires=1797256800&KeyName=assets-cdn-key-1&Signature=FgI0PhIzd9qjxFKNBvUjQmFL3OY="
+
+          curl -fL -o landing/images/portrait-grandfather.png "https://elevenlabsusercontent.com/database/workspace/24b58d93d22d41c4b0586d9835bed355/content_generation/c8tvBfQHQ2m8mIcd8aiC/kLd8Du7HMV2rafoAHQV3/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_gpt-image-2-5-sunburst_A%20photorealisti_2026-12-14T11%3A13%3A13.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_gpt-image-2-5-sunburst_A%2520photorealisti_2026-12-14T11%253A13%253A13.png&Expires=1797256800&KeyName=assets-cdn-key-1&Signature=5LhDAqhAeuwEIS_m0Oyxkg3FBTs="
+
+          curl -fL -o landing/images/portrait-grandmother.png "https://elevenlabsusercontent.com/database/workspace/24b58d93d22d41c4b0586d9835bed355/content_generation/J31mspdCrM0A62xgjPYE/8scjy7Tc9OI8OxQA2QvK/content.png?response-content-disposition=attachment%3B%20filename%3D%22ElevenLabs_image_gpt-image-2-5-sunburst_A%20photorealisti_2026-12-14T11%3A13%3A16.png%22%3B%20filename%2A%3DUTF-8%27%27ElevenLabs_image_gpt-image-2-5-sunburst_A%2520photorealisti_2026-12-14T11%253A13%253A16.png&Expires=1797256800&KeyName=assets-cdn-key-1&Signature=s3cocPzqpCT2RdLvKlc4nKkqc5E="
+
+          ls -la landing/images
+
+      - name: Commit and push images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add landing/images
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+          else
+            git commit -m "Add permanently-hosted landing page images (replace expired Stitch URLs)"
+            git push
+          fi
