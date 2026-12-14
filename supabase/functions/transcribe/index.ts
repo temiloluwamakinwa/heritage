@@ -15,7 +15,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 // header (not a cookie) is what actually gates access, so this mainly stops a
 // random webpage from quietly riding a signed-in user's token in their browser.
 const ALLOWED_ORIGINS = new Set([
-  'https://heritage.expo.app',
+  'https://myroots.expo.app',
   'http://localhost:8081',
   'http://localhost:19006',
   'http://localhost:3000',
@@ -24,7 +24,7 @@ const ALLOWED_ORIGINS = new Set([
 function corsFor(req: Request) {
   const origin = req.headers.get('origin');
   return {
-    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://heritage.expo.app',
+    'Access-Control-Allow-Origin': origin && ALLOWED_ORIGINS.has(origin) ? origin : 'https://myroots.expo.app',
     'Vary': 'Origin',
     'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   };
