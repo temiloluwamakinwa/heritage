@@ -41,6 +41,7 @@ jobs:
         run: |
           mkdir -p dist/landing
           cp landing/index.html dist/landing/index.html
+          cp -r landing/images dist/landing/images
 
       - name: Deploy to EAS Hosting
         run: eas deploy --prod --non-interactive
