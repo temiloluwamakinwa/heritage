@@ -523,6 +523,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
             There is no public feed, no ads, and no strangers browsing your elders&#39; voices. Only relatives with your private family invite code can open your shelf, listen to recordings, or download your PDF storybook.
           </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Read the full <a href="https://myroots.expo.app/privacy" class="text-light-primary underline underline-offset-2">Privacy Policy</a> and <a href="https://myroots.expo.app/terms" class="text-light-primary underline underline-offset-2">Terms and Conditions</a>.
+          </p>
         </article>
 
         <article class="lg:col-span-5 bg-light-surface-container-low rounded-xl p-gutter-xl shadow-[0_6px_18px_rgba(38,34,32,0.05)] flex flex-col gap-gutter-md h-full">
@@ -633,13 +636,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </main>
 
     <footer class="border-t border-light-outline-variant/60 bg-light-surface-container-low/50 py-gutter-xl">
-      <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-wrap items-center justify-between gap-gutter-md">
-        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-          MyRoots · Preserving Yoruba, Igbo, Hausa, and Pidgin family stories
-        </span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
-          Private family keepsake · Public Beta
-        </span>
+      <div class="max-w-[1200px] mx-auto px-gutter-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            MyRoots · Preserving Yoruba, Igbo, Hausa, and Pidgin family stories
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+            Private family keepsake · Public Beta
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="https://myroots.expo.app/terms" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface underline underline-offset-2">Terms and Conditions</a>
+          <a href="https://myroots.expo.app/privacy" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface underline underline-offset-2">Privacy Policy</a>
+        </div>
       </div>
     </footer>
 

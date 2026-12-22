@@ -46,6 +46,8 @@ export default function RootLayout() {
         <Stack.Screen name="check-email" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="story/[id]" options={{ title: 'Story', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="terms" options={{ title: 'Terms and Conditions', headerBackTitle: 'Back' }} />
+        <Stack.Screen name="privacy" options={{ title: 'Privacy Policy', headerBackTitle: 'Back' }} />
       </Stack>
     </AppProvider>
   );

@@ -95,7 +95,15 @@ export default function SignUp() {
       <Button title="Create account" onPress={submit} loading={busy} />
       <Button variant="ghost" style={{ marginTop: space.sm }} title="I already have an account, sign in" onPress={() => router.replace('/sign-in')} />
       <Text style={{ color: colors.muted, fontSize: 14, marginTop: space.lg, lineHeight: 21 }}>
-        By continuing, you agree to the Terms and Privacy Policy. MyRoots is currently in beta.
+        By continuing, you agree to the{' '}
+        <Text onPress={() => router.push('/terms')} style={{ color: colors.primary, textDecorationLine: 'underline' }}>
+          Terms
+        </Text>{' '}
+        and{' '}
+        <Text onPress={() => router.push('/privacy')} style={{ color: colors.primary, textDecorationLine: 'underline' }}>
+          Privacy Policy
+        </Text>
+        . MyRoots is currently in beta.
       </Text>
       <View style={{ marginTop: space.md, gap: 6 }}>
         <Text style={{ color: colors.muted, fontSize: 15 }}>🔒  Private to your family</Text>
