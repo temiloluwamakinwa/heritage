@@ -95,6 +95,14 @@ if (CAPTCHA) {
     const ids = [await save(), ...(await Promise.all([save(), save()]))];
     assert.equal(new Set(ids).size, 1);
 
+    // What the nightly backup relies on to copy a recording and check it arrived whole.
+    const [stored] = (await admin.storage.from('recordings').list(family.id)).data;
+    assert.equal(stored.metadata.size, 5);
+    assert.ok(stored.metadata.eTag);
+    const [link] = (await admin.storage.from('recordings').createSignedUrls([audio_path], 60)).data;
+    assert.equal(link.path, audio_path);
+    assert.equal(await (await fetch(link.signedUrl)).text(), 'sound');
+
     // The same call as "Save text" in src/app/(tabs)/record.tsx.
     const typed = { ...row, id: crypto.randomUUID(), audio_path: null, transcript_text: 'one', transcript_source: 'human', status: 'transcribed' };
     for (const transcript_text of ['one', 'two']) {
