@@ -1,0 +1,44 @@
+name: End-to-end test
+
+# Starts a throwaway copy of the whole backend and tries the things that must never break:
+# signing in, the lockout, CAPTCHA, and saving a story twice. Touches nothing live.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['supabase/**', 'tests/e2e/**', '.github/workflows/end-to-end.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: npm ci
+      - name: Start the backend
+        run: supabase start -x studio,imgproxy,realtime,logflare,vector,supavisor,postgres-meta
+      - name: Sign-in, lockout and stories
+        run: |
+          set -a; eval "$(supabase status -o env)"; set +a
+          node --test tests/e2e/backend.mjs
+      - name: The same with CAPTCHA switched on
+        run: |
+          sed -i '/^\[auth.captcha\]/,/^enabled/ s/^enabled = false/enabled = true/' supabase/config.toml
+          supabase stop --no-backup
+          supabase start -x studio,imgproxy,realtime,logflare,vector,supavisor,postgres-meta
+          set -a; eval "$(supabase status -o env)"; set +a
+          CAPTCHA=1 node --test tests/e2e/backend.mjs
+      - name: Function logs
+        if: failure()
+        run: docker logs supabase_edge_runtime_heritage 2>&1 | tail -60

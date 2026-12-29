@@ -1,0 +1,32 @@
+# Used only for the throwaway backend in .github/workflows/end-to-end.yml. The live project is set up in its dashboard.
+project_id = "heritage"
+
+[db]
+major_version = 17
+
+[auth]
+enabled = true
+site_url = "http://localhost:8081"
+minimum_password_length = 8
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+# Cloudflare's published always-pass test key, not a real secret.
+[auth.captcha]
+enabled = false
+provider = "turnstile"
+secret = "1x0000000000000000000000000000000AA"
+
+[functions.password-auth]
+verify_jwt = false
+
+[functions.backup-export]
+verify_jwt = false
+
+[functions.transcribe]
+verify_jwt = false
+
+[functions.translate]
+verify_jwt = false
