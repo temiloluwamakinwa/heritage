@@ -248,6 +248,7 @@ export const privacyContent: LegalBlock[] = [
         'You, when you record or upload a story',
       ],
       ['Technical data', 'Device type, app version, crash and error logs', 'Generated automatically by the app'],
+      ['Sign-in security data', 'Internet (IP) address, time, and a scrambled form of the email address for unsuccessful sign-in attempts, kept for about a day', 'Generated when a sign-in fails'],
     ],
   },
   {
@@ -300,6 +301,8 @@ export const privacyContent: LegalBlock[] = [
       ['Our speech-to-text provider', 'Audio recordings', 'To produce a draft transcript'],
       ['Anthropic (Claude)', 'Transcript text', 'To produce a draft English translation'],
       ['Expo/EAS', 'Technical/app data', 'To build and host the web and mobile app'],
+      ['GitHub', 'Nightly backup copies of account data, family circle data, recordings, transcripts and translations, in a private repository', 'To recover your stories if our main database is lost'],
+      ['Cloudflare', 'Internet (IP) address and browser details on the sign-in screens, when the "not a robot" check is switched on', 'To block automated sign-in attempts'],
       ['Apple / Google', 'Account identifiers needed for app distribution', 'App Store / Play Store delivery, where applicable'],
     ],
   },
@@ -318,7 +321,7 @@ export const privacyContent: LegalBlock[] = [
   {
     type: 'paragraph',
     text:
-      'Our primary database and storage are hosted in the EU (eu-west-1). Some of our service providers, including our speech-to-text provider and Anthropic, may process data in the United States or other countries outside the UK/EEA. Where this happens, we rely on appropriate safeguards recognized under applicable data protection law, such as Standard Contractual Clauses, to protect your data when it is transferred internationally.',
+      'Our primary database and storage are hosted in the EU (eu-west-1). Some of our service providers, including GitHub, Cloudflare, our speech-to-text provider and Anthropic, may process data in the United States or other countries outside the UK/EEA. Where this happens, we rely on appropriate safeguards recognized under applicable data protection law, such as Standard Contractual Clauses, to protect your data when it is transferred internationally.',
   },
   {
     type: 'note',
@@ -333,7 +336,7 @@ export const privacyContent: LegalBlock[] = [
   },
   {
     type: 'paragraph',
-    text: 'If you delete a single story, its recording, transcript and translation are removed from active storage; it may persist briefly in backups until they are next rotated.',
+    text: 'If you delete a single story, its recording, transcript and translation are removed from active storage; it stays in our nightly backups until they are rotated, which takes about 14 days.',
   },
 
   { type: 'heading', text: '8. Security' },

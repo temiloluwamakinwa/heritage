@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
+import { createQueue, uploadStory } from './queueCore';
 import { RECORDINGS_BUCKET, supabase } from './supabase';
 import type { PendingRecording } from './types';
 
@@ -21,6 +22,14 @@ export function extFor(mime: string): string {
 
 export function newLocalId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+/** A UUID for a story row. crypto.randomUUID is not available in every React Native runtime. */
+export function newStoryId(): string {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = Math.floor(Math.random() * 16);
+    return (c === 'x' ? r : (r & 3) | 8).toString(16);
+  });
 }
 
 export async function listPending(): Promise<PendingRecording[]> {
@@ -46,8 +55,7 @@ export async function enqueueRecording(
   }
   const { sourceUri: _ignored, ...rest } = item;
   const entry: PendingRecording = { ...rest, localId, localUri, createdAt: Date.now(), attempts: 0 };
-  const all = await listPending();
-  await savePending([...all, entry]);
+  await queue.add(entry);
   return entry;
 }
 
@@ -59,20 +67,31 @@ async function readBytes(item: PendingRecording): Promise<ArrayBuffer | Blob> {
   return new File(item.localUri).arrayBuffer();
 }
 
-/** Upload one queued recording: story row, audio file, then machine transcription. */
+/** Upload one queued recording: audio file, story row, then machine transcription. */
 async function uploadOne(item: PendingRecording): Promise<void> {
-  const ext = extFor(item.mime);
-  const path = `${item.familyId}/${item.localId}.${ext}`;
+  const path = `${item.familyId}/${item.localId}.${extFor(item.mime)}`;
 
-  const body = await readBytes(item);
-  const { error: upErr } = await supabase.storage
-    .from(RECORDINGS_BUCKET)
-    .upload(path, body, { contentType: item.mime, upsert: true });
-  if (upErr) throw upErr;
-
-  const { data: story, error: insErr } = await supabase
-    .from('stories')
-    .insert({
+  await uploadStory(
+    {
+      putAudio: async () => {
+        const { error } = await supabase.storage
+          .from(RECORDINGS_BUCKET)
+          .upload(path, await readBytes(item), { contentType: item.mime, upsert: true });
+        if (error) throw error;
+      },
+      insertOnce: async (row) => {
+        const { error } = await supabase.from('stories').upsert(row, { onConflict: 'audio_path', ignoreDuplicates: true });
+        if (error) throw error;
+        const { data, error: readErr } = await supabase.from('stories').select('id, status').eq('audio_path', path).single();
+        if (readErr) throw readErr;
+        return data;
+      },
+      // Transcription is best effort: the recording is already safe.
+      transcribe: (id) => {
+        supabase.functions.invoke('transcribe', { body: { story_id: id } }).catch(() => undefined);
+      },
+    },
+    {
       family_id: item.familyId,
       author_id: item.authorId,
       storyteller_name: item.storytellerName,
@@ -82,43 +101,17 @@ async function uploadOne(item: PendingRecording): Promise<void> {
       duration_ms: item.durationMs,
       audio_path: path,
       status: 'uploaded',
-    })
-    .select('id')
-    .single();
-  if (insErr) throw insErr;
-
-  // Transcription is best effort: the recording is already safe.
-  supabase.functions.invoke('transcribe', { body: { story_id: story.id } }).catch(() => undefined);
+    },
+  );
 }
 
-let flushing = false;
-
-/** Try to upload everything in the queue. Safe to call repeatedly. */
-export async function flushQueue(): Promise<{ uploaded: number; remaining: number }> {
-  if (flushing) return { uploaded: 0, remaining: (await listPending()).length };
-  flushing = true;
-  let uploaded = 0;
+const queue = createQueue<PendingRecording>({ read: listPending, write: savePending }, uploadOne, (item) => {
+  if (Platform.OS === 'web') return;
   try {
-    const items = await listPending();
-    const keep: PendingRecording[] = [];
-    for (const item of items) {
-      try {
-        await uploadOne(item);
-        uploaded += 1;
-        if (Platform.OS !== 'web') {
-          try {
-            new File(item.localUri).delete();
-          } catch {
-            // Leaving the file behind is harmless.
-          }
-        }
-      } catch {
-        keep.push({ ...item, attempts: item.attempts + 1 });
-      }
-    }
-    await savePending(keep);
-    return { uploaded, remaining: keep.length };
-  } finally {
-    flushing = false;
+    new File(item.localUri).delete();
+  } catch {
+    // Leaving the file behind is harmless.
   }
-}
+});
+
+export const flushQueue = queue.flush;

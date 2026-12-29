@@ -1,0 +1,30 @@
+name: Roll back Android
+
+# Puts an earlier build back behind the "Download Android app" link, in about a minute.
+# Actions tab > Roll back Android > Run workflow, and type the build number. The numbers are
+# on the Releases page ("MyRoots Android build 12"). People then download and install as usual.
+
+on:
+  workflow_dispatch:
+    inputs:
+      build:
+        description: Build number to go back to
+        required: true
+        type: number
+
+permissions:
+  contents: write
+
+concurrency: android-release
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  BUILD: ${{ inputs.build }}
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download "android-build-$BUILD" --pattern MyRoots.apk
+      - run: bash .github/scripts/set-android-latest.sh MyRoots.apk "Rolled back to build $BUILD."

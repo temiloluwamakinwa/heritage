@@ -1,0 +1,33 @@
+name: Roll back website
+
+# Puts an earlier version of myroots.expo.app back, in under a minute.
+# Find the deployment ID on expo.dev: heritage project > Hosting > Deployments.
+# Then: Actions tab > Roll back website > Run workflow, and paste the ID.
+
+on:
+  workflow_dispatch:
+    inputs:
+      deployment_id:
+        description: Deployment ID to go back to
+        required: true
+
+concurrency: web-release
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - run: eas init --non-interactive --force
+      - run: eas deploy:alias --prod --non-interactive --id="$DEPLOYMENT_ID"
+        env:
+          DEPLOYMENT_ID: ${{ inputs.deployment_id }}

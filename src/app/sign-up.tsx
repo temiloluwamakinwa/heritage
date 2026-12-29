@@ -4,9 +4,11 @@ import { Platform, View } from 'react-native';
 
 import { AuthShell, Notice } from '../components/AuthShell';
 import { Button, Field, PasswordToggle, Text } from '../components/ui';
+import { useCaptcha } from '../components/useCaptcha';
 import { errorMessage, notify } from '../lib/notify';
 import { useApp } from '../lib/session';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { signUpWithPassword } from '../lib/passwordAuth';
+import { isSupabaseConfigured } from '../lib/supabase';
 import { colors, space } from '../lib/theme';
 
 const MIN_PASSWORD = 8;
@@ -19,6 +21,7 @@ export default function SignUp() {
   const [confirm, setConfirm] = useState('');
   const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
+  const captcha = useCaptcha();
 
   if (session) return <Redirect href="/(tabs)" />;
 
@@ -39,20 +42,16 @@ export default function SignUp() {
     }
     setBusy(true);
     try {
-      const { data, error } = await supabase.auth.signUp({
+      await signUpWithPassword({
         email: email.trim(),
         password,
-        options: {
-          data: { full_name: name.trim() },
-          emailRedirectTo: Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.origin : undefined,
-        },
+        fullName: name.trim(),
+        redirectTo: Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.origin : undefined,
+        captchaToken: captcha.token,
       });
-      if (error) throw error;
-      // With email confirmation on there is no session yet. With it off, the session listener signs the user straight in.
-      if (!data.session) {
-        router.replace({ pathname: '/check-email', params: { email: email.trim() } });
-      }
+      router.replace({ pathname: '/check-email', params: { email: email.trim() } });
     } catch (e) {
+      captcha.reset();
       notify('Could not create account', errorMessage(e));
     } finally {
       setBusy(false);
@@ -92,7 +91,8 @@ export default function SignUp() {
           Passwords do not match yet. Please check both fields.
         </Text>
       )}
-      <Button title="Create account" onPress={submit} loading={busy} />
+      {captcha.box}
+      <Button title="Create account" onPress={submit} loading={busy} disabled={captcha.waiting} />
       <Button variant="ghost" style={{ marginTop: space.sm }} title="I already have an account, sign in" onPress={() => router.replace('/sign-in')} />
       <Text style={{ color: colors.muted, fontSize: 14, marginTop: space.lg, lineHeight: 21 }}>
         By continuing, you agree to the{' '}

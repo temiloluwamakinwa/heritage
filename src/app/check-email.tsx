@@ -4,6 +4,7 @@ import { View } from 'react-native';
 
 import { AuthShell } from '../components/AuthShell';
 import { Button, Text } from '../components/ui';
+import { useCaptcha } from '../components/useCaptcha';
 import { errorMessage, notify } from '../lib/notify';
 import { supabase } from '../lib/supabase';
 import { colors, space } from '../lib/theme';
@@ -11,6 +12,7 @@ import { colors, space } from '../lib/theme';
 export default function CheckEmail() {
   const { email } = useLocalSearchParams<{ email?: string }>();
   const [busy, setBusy] = useState(false);
+  const captcha = useCaptcha();
 
   async function resend() {
     if (!email) {
@@ -19,12 +21,13 @@ export default function CheckEmail() {
     }
     setBusy(true);
     try {
-      const { error } = await supabase.auth.resend({ type: 'signup', email });
+      const { error } = await supabase.auth.resend({ type: 'signup', email, options: { captchaToken: captcha.token } });
       if (error) throw error;
       notify('Email sent', 'We sent another confirmation link. It can take a minute to arrive.');
     } catch (e) {
       notify('Could not resend', errorMessage(e));
     } finally {
+      captcha.reset();
       setBusy(false);
     }
   }
@@ -41,7 +44,9 @@ export default function CheckEmail() {
         Once you have confirmed, come back here and sign in. If you cannot find the email, check your spam folder.
       </Text>
       <Button title="I have confirmed, sign in" onPress={() => router.replace('/sign-in')} />
-      <Button variant="secondary" style={{ marginTop: space.sm }} title="Send the email again" onPress={resend} loading={busy} />
+      <View style={{ height: space.md }} />
+      {captcha.box}
+      <Button variant="secondary" title="Send the email again" onPress={resend} loading={busy} disabled={captcha.waiting} />
       <Button variant="ghost" style={{ marginTop: space.sm }} title="Use a different email" onPress={() => router.replace('/sign-up')} />
     </AuthShell>
   );

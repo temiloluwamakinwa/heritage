@@ -6,6 +6,8 @@ name: Deploy web preview
 on:
   workflow_dispatch:
 
+concurrency: web-release
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -27,6 +29,10 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
 
       - run: npm ci
+
+      # Nothing goes live unless these pass.
+      - name: Typecheck and test
+        run: npm run typecheck && npm test
 
       - name: Link or create the Expo project
         run: eas init --non-interactive --force

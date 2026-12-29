@@ -7,7 +7,7 @@ import { ActivityIndicator, Platform, Pressable, ScrollView, TextInput, View } f
 import { Button, Card, Chip, Field, Heading, Text } from '../../components/ui';
 import { errorMessage, notify } from '../../lib/notify';
 import { PROMPTS } from '../../lib/prompts';
-import { enqueueRecording, flushQueue } from '../../lib/queue';
+import { enqueueRecording, flushQueue, newStoryId } from '../../lib/queue';
 import { useApp } from '../../lib/session';
 import { supabase } from '../../lib/supabase';
 import { colors, fonts, radiusXl, shadow, space } from '../../lib/theme';
@@ -29,6 +29,8 @@ export default function Record() {
   const [saving, setSaving] = useState(false);
   const [pasted, setPasted] = useState('');
   const [busy, setBusy] = useState<'upload' | 'text' | null>(null);
+  // Kept until the save succeeds, so pressing Save again after a dropped connection updates the same story.
+  const draftId = useRef(newStoryId());
   const startedAt = useRef(0);
 
   useEffect(() => {
@@ -117,7 +119,8 @@ export default function Record() {
     try {
       const { data, error } = await supabase
         .from('stories')
-        .insert({
+        .upsert({
+          id: draftId.current,
           family_id: family!.id,
           author_id: session!.user.id,
           storyteller_name: teller.trim(),
@@ -133,6 +136,7 @@ export default function Record() {
         .select('id')
         .single();
       if (error) throw error;
+      draftId.current = newStoryId();
       setPasted('');
       router.push({ pathname: '/story/[id]', params: { id: data.id } });
     } catch (e) {
